@@ -32,6 +32,18 @@ if (!$response) {
 
 
 $effective_url = curl_getinfo($curl, CURLINFO_EFFECTIVE_URL);
+$url_parts = parse_url($effective_url);
+
+if (isset($url_parts['query'])) {
+    parse_str($url_parts['query'], $query_params);
+    unset($query_params['ref']);
+
+    $new_query = http_build_query($query_params);
+    $effective_url =
+        $url_parts['scheme'] . '://' . $url_parts['host'] .
+        (isset($url_parts['path']) ? $url_parts['path'] : '') .
+        ($new_query ? '?' . $new_query : '');
+}
 
 echo "[" . date('Y-m-d H:i:s T') . "] Effective URL: " . $effective_url . "\n";
 
