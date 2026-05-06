@@ -1,8 +1,1 @@
-{
-  "cron": [
-    {
-      "command": "php index.php",
-      "schedule": "0 3 * * *"
-    }
-  ]
-}
+{}
